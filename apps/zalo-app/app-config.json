@@ -1,0 +1,17 @@
+{
+  "app": {
+    "appId": "1430555488298688974",
+    "title": "Sân Cầu Lông HUE - Trường Đại Học Kinh Tế Huế",
+    "textColor": {
+      "light": "black",
+      "dark": "white"
+    },
+    "statusBar": "transparent",
+    "actionBarHidden": true,
+    "hideIOSSafeAreaBottom": true,
+    "hideAndroidBottomNavigationBar": false
+  },
+  "listCSS": [],
+  "listSyncJS": [],
+  "listAsyncJS": []
+}

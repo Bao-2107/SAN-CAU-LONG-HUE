@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biểu đồ Use Case Tổng quát - Hệ thống Đặt sân Cầu lông HCE</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            color: #0f172a;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .header h1 {
+            color: #1e3a8a;
+            font-size: 22px;
+            margin: 0 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            color: #64748b;
+            margin: 0;
+            font-size: 14px;
+        }
+        .actions {
+            margin-top: 12px;
+        }
+        .btn-print {
+            padding: 8px 18px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-print:hover {
+            background-color: #1d4ed8;
+        }
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        .desc-box {
+            margin-top: 25px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .desc-box h3 {
+            margin: 0 0 8px 0;
+            color: #1e293b;
+            font-size: 15px;
+        }
+        .desc-box ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #334155;
+        }
+        .desc-box li {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>HÌNH 2.1: BIỂU ĐỒ USE CASE TỔNG QUÁT CỦA HỆ THỐNG</h1>
+        <p>Hệ thống đặt lịch và quản lý sân cầu lông trực tuyến tại Trường Đại học Kinh tế Huế</p>
+        <div class="actions">
+            <button class="btn-print" onclick="window.print()">In hoặc Lưu dạng PDF / Hình ảnh</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="mermaid">
+flowchart LR
+    %% PHÍA KHÁCH HÀNG (BÊN TRÁI)
+    subgraph CLIENT_ACTORS ["PHÂN HỆ NGƯỜI DÙNG"]
+        direction TB
+        G["Khách hàng vãng lai<br/>(Guest)"]
+        C["Khách hàng<br/>(Customer)"]
+    end
+
+    %% KHỐI HỆ THỐNG Ở GIỮA
+    subgraph SYSTEM_BOUNDARY ["HỆ THỐNG ĐẶT LỊCH VÀ QUẢN LÝ SÂN CẦU LÔNG HCE"]
+        direction TB
+
+        UC_Auth(["Quản lý tài khoản & Xác thực"]):::uc
+        UC_Search(["Tra cứu sân & Ma trận lịch trống"]):::uc
+        UC_Explore(["Xem tin tức & Khám phá"]):::uc
+        UC_AI(["Tư vấn qua Trợ lý ảo AI"]):::uc
+
+        UC_VerifyHCE(["Xác thực ưu đãi SV/Cán bộ HCE"]):::uc
+        UC_BookCourt(["Đặt lịch & Thanh toán cọc trực tuyến"]):::uc
+        UC_Review(["Đánh giá chất lượng sân"]):::uc
+
+        UC_DeskBook(["Tiếp nhận & Đặt sân tại quầy"]):::uc
+        UC_ApproveDeposit(["Đối soát bill & Duyệt cọc"]):::uc
+        UC_Checkin(["Quét mã QR Check-in & Check-out"]):::uc
+        UC_POS(["Bán hàng & Dịch vụ tại quầy (POS)"]):::uc
+
+        UC_ManageVenues(["Quản lý cụm sân, Thiết bị & Giá động"]):::uc
+        UC_ManagePromos(["Quản lý Voucher & Điểm thưởng"]):::uc
+        UC_ManageUsers(["Quản lý phân quyền người dùng"]):::uc
+        UC_ManageCMS(["Quản lý nội dung Khám phá"]):::uc
+        UC_Report(["Thống kê báo cáo doanh thu & Vận hành"]):::uc
+    end
+
+    %% PHÍA VẬN HÀNH & QUẢN TRỊ (BÊN PHẢI)
+    subgraph ADMIN_ACTORS ["PHÂN HỆ VẬN HÀNH & QUẢN TRỊ"]
+        direction TB
+        M["Quản lý cơ sở<br/>(Manager)"]
+        A["Quản trị viên<br/>(Admin)"]
+    end
+
+    %% LIÊN KẾT KHÁCH HÀNG VÃNG LAI (GUEST)
+    G --- UC_Auth
+    G --- UC_Search
+    G --- UC_Explore
+    G --- UC_AI
+
+    %% LIÊN KẾT KHÁCH HÀNG (CUSTOMER)
+    C --- UC_Auth
+    C --- UC_Search
+    C --- UC_Explore
+    C --- UC_AI
+    C --- UC_VerifyHCE
+    C --- UC_BookCourt
+    C --- UC_Review
+
+    %% LIÊN KẾT QUẢN LÝ CƠ SỞ (MANAGER)
+    UC_Auth --- M
+    UC_Search --- M
+    UC_DeskBook --- M
+    UC_ApproveDeposit --- M
+    UC_Checkin --- M
+    UC_POS --- M
+    UC_Report --- M
+
+    %% LIÊN KẾT QUẢN TRỊ VIÊN (ADMIN)
+    UC_Auth --- A
+    UC_ManageUsers --- A
+    UC_ManageVenues --- A
+    UC_ManagePromos --- A
+    UC_ManageCMS --- A
+    UC_Report --- A
+    UC_ApproveDeposit --- A
+
+    %% STYLING
+    classDef default font-family:'Segoe UI',sans-serif;
+    classDef uc fill:#ffffff,stroke:#1e293b,stroke-width:1.5px,color:#0f172a,font-size:13px;
+    classDef clientStyle fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1,font-weight:bold;
+    classDef adminStyle fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#92400e,font-weight:bold;
+
+    class G,C clientStyle;
+    class M,A adminStyle;
+        </div>
+
+        <div class="desc-box">
+            <h3>Tóm tắt các nhóm ca sử dụng theo 4 tác nhân:</h3>
+            <ul>
+                <li><strong>Khách hàng vãng lai (Guest):</strong> Đăng ký/Đăng nhập, Tra cứu sân & lịch trống theo thời gian thực, Xem bài viết Khám phá, Hỏi đáp với Trợ lý ảo AI.</li>
+                <li><strong>Khách hàng (Customer):</strong> Toàn quyền của Guest + Xác thực sinh viên HCE nhận giá ưu đãi, Đặt sân & cọc trực tuyến (VietQR/VNPay), Sử dụng voucher/điểm thưởng, Quản lý đơn & mã QR Check-in, Đánh giá chất lượng sân.</li>
+                <li><strong>Quản lý cơ sở (Manager):</strong> Đặt sân trực tiếp tại quầy, Tiếp nhận & duyệt cọc khách chuyển khoản, Quét mã QR check-in & check-out, Bán hàng tiện ích POS tại quầy, Xem báo cáo kết ca của cơ sở mình.</li>
+                <li><strong>Quản trị viên (Admin):</strong> Quản lý danh mục sân & thiết lập giá động theo giờ, Cấu hình lịch bảo trì, Quản lý tài khoản & phân quyền, Quản lý khuyến mãi (Voucher/Loyalty Points), Quản lý bài viết Khám phá, Xem biểu đồ thống kê báo cáo doanh thu toàn hệ thống.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>

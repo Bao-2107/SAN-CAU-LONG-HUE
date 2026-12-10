@@ -1,0 +1,43 @@
+{
+    "name": "quan-ly-san-cau-long",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Badminton Court Management System",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "dev:backend": "npm run dev --workspace=@san-cau-long/backend",
+        "dev:frontend": "npm run dev --workspace=@san-cau-long/frontend",
+        "dev:zalo": "npm start --prefix apps/zalo-app",
+        "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:zalo\"",
+        "build": "npm run build --workspaces",
+        "build:backend": "npm run build --workspace=@san-cau-long/backend",
+        "build:frontend": "npm run build --workspace=@san-cau-long/frontend",
+        "db:generate": "npm run db:generate --workspace=@san-cau-long/backend",
+        "db:push": "npm run db:push --workspace=@san-cau-long/backend",
+        "db:migrate": "npm run db:migrate --workspace=@san-cau-long/backend",
+        "db:studio": "npm run db:studio --workspace=@san-cau-long/backend",
+        "lint": "npm run lint --workspaces --if-present",
+        "test": "npm run test --workspaces --if-present",
+        "clean": "rimraf apps/*/dist apps/*/node_modules packages/*/dist packages/*/node_modules node_modules"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "rimraf": "^5.0.5"
+    },
+    "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=9.0.0"
+    },
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true,
+        "@prisma/client@5.22.0": true,
+        "@prisma/engines@5.22.0": true,
+        "esbuild@0.21.5": true,
+        "esbuild@0.27.3": true,
+        "prisma@5.22.0": true
+    }
+}
